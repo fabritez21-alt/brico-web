@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Sketch from '../components/Sketch.astro';
+import SendForm from '../components/SendForm.astro';
+import '../components/fields.css';
+---
+<Base title="Lienzo: tu mueble a medida · BRICO" description="Dibujá el mueble de hierro que necesitás, sumá medidas y mandalo para cotizar. Lo fabricamos a medida en Paraguay.">
+  <main id="main" class="wrap lz">
+    <h1>Lienzo</h1>
+    <p class="sub">Dibujá lo que imaginás, poné las medidas y te lo cotizamos. Cada trazo es un caño de hierro.</p>
+    <form id="lienzo" class="lgrid" novalidate>
+      <div class="draw">
+        <Sketch id="big" full />
+        <p class="note">Tip: con "Recto" activado, las líneas se alinean solas a la grilla.</p>
+      </div>
+      <div class="form">
+        <label class="fld"><span>¿Qué es?</span>
+          <select name="tipo" data-l="Tipo" required><option value="">Elegí</option><option>Mesa</option><option>Estante o biblioteca</option><option>Rack o mueble TV</option><option>Banco o asiento</option><option>Accesorio de pared</option><option>Otro</option></select>
+        </label>
+        <div class="row2">
+          <label class="fld"><span>Ancho (cm)</span><input name="ancho" data-l="Ancho cm" type="number" min="1" inputmode="numeric" /></label>
+          <label class="fld"><span>Alto (cm)</span><input name="alto" data-l="Alto cm" type="number" min="1" inputmode="numeric" /></label>
+          <label class="fld"><span>Prof. (cm)</span><input name="prof" data-l="Profundidad cm" type="number" min="1" inputmode="numeric" /></label>
+        </div>
+        <label class="fld"><span>Terminación</span>
+          <select name="term" data-l="Terminación"><option>Negro mate</option><option>Negro con madera</option><option>Otro color</option></select>
+        </label>
+        <label class="fld"><span>Contanos más</span><textarea name="det" data-l="Detalle" placeholder="Para dónde es, qué va encima, cuántas unidades"></textarea></label>
+        <label class="fld"><span>Foto del espacio (opcional)</span><input name="foto" data-l="Foto" type="file" accept="image/*" /></label>
+        <div class="row2">
+          <label class="fld"><span>Tu nombre</span><input name="nombre" data-l="Nombre" required autocomplete="name" /></label>
+          <label class="fld"><span>Ciudad</span><input name="ciudad" data-l="Ciudad" required autocomplete="address-level2" /></label>
+        </div>
+        <button class="btn" type="submit">Pedir cotización</button>
+      </div>
+    </form>
+    <SendForm id="lienzo" intro="Hola BRICO, quiero cotizar un mueble a medida." />
+  </main>
+</Base>
+<style>
+  .lz { padding-block: 40px 96px; }
+  h1 { font-size: clamp(44px, 6vw, 72px); }
+  .lgrid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); margin-top: 32px; align-items: start; }
+  .draw { position: sticky; top: 88px; display: grid; gap: 10px; }
+  @media (max-width: 900px) { .lgrid { grid-template-columns: minmax(0, 1fr); } .draw { position: static; } }
+</style>

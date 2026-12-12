@@ -1,0 +1,38 @@
+---
+// Arma el mensaje del formulario y lo abre en WhatsApp. Sin número configurado, muestra el texto para copiar.
+import { WHATSAPP } from '../data/site';
+const { id, intro } = Astro.props;
+---
+<div class="sent" id={`${id}-out`} hidden>
+  <p><strong>Tu mensaje está listo.</strong> <span data-wa={WHATSAPP}></span></p>
+  <pre></pre>
+  <button type="button" class="btn line sm" data-copy>Copiar mensaje</button>
+</div>
+<script define:vars={{ id, intro, wa: WHATSAPP }}>
+  const f = document.getElementById(id);
+  const out = document.getElementById(id + '-out');
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    const lines = [intro];
+    for (const el of f.querySelectorAll('[name]')) {
+      if (el.type === 'file') { if (el.files.length) lines.push(`${el.dataset.l}: ${el.files.length} archivo(s), los envío por acá`); continue; }
+      if (el.value) lines.push(`${el.dataset.l}: ${el.value}`);
+    }
+    const sk = f.querySelector('[data-sketch]');
+    if (sk && sk.count()) lines.push(`Dibujo: ${sk.count()} trazo(s), te mando la imagen`);
+    const txt = lines.join('\n');
+    out.querySelector('pre').textContent = txt;
+    out.querySelector('span').textContent = wa ? 'Se abrió WhatsApp con este texto.' : 'Copialo y envialo por WhatsApp.';
+    out.hidden = false;
+    out.scrollIntoView({ block: 'nearest' });
+    if (wa) window.open(`https://wa.me/${wa}?text=${encodeURIComponent(txt)}`, '_blank');
+  });
+  out.querySelector('[data-copy]').addEventListener('click', async (e) => {
+    try { await navigator.clipboard.writeText(out.querySelector('pre').textContent); e.target.textContent = 'Copiado'; } catch { e.target.textContent = 'Seleccioná y copiá'; }
+  });
+</script>
+<style>
+  .sent { margin-top: 20px; background: var(--card); border-radius: 16px; padding: 20px; display: grid; gap: 12px; justify-items: start; }
+  .sent pre { white-space: pre-wrap; font: 15px/1.5 Saira, sans-serif; margin: 0; overflow-wrap: anywhere; }
+</style>

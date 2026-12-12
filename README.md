@@ -1,6 +1,6 @@
 # BRICO web
 
-Sitio de BRICO Industries. Astro estático, desplegado en Vercel.
+Sitio de BRICO: objetos y muebles de hierro hechos en Paraguay. Catálogo con pedido por WhatsApp, Lienzo a medida y espacio Profesionales. Astro estático, desplegado en Vercel.
 
 ## Comandos
 - `npm run dev`: servidor local
@@ -20,10 +20,13 @@ Sitio de BRICO Industries. Astro estático, desplegado en Vercel.
 | HTML | válido (html-validate) |
 | Links internos | 0 rotos |
 | SEO | título 10–60, descripción 50–160, un solo h1, lang, canonical, imagen OG, favicon, robots, sitemap |
-| Peso | HTML + CSS + JS + fuentes < 300 KB |
+| Peso | página más pesada + CSS + JS + fuentes < 300 KB |
 | Marca | solo colores de `scripts/brand.json` y tipografía Saira |
 
 Las capturas y reportes quedan en `reports/`.
 
 ## Marca
-Logo, paleta y reglas: ver brand guideline del proyecto. Grafito `#1E2126`, Acero `#8A929C`, Blanco técnico `#F4F5F7`, Cobalto `#1F5BFF`.
+Logo, paleta y reglas: ver brand guideline del proyecto. Off-white `#F4F1E8`, Negro hierro `#1B1C19`, Verde musgo `#4B5E3C`, Piedra `#D8D2C2`, Musgo claro `#A7B48E`, Gris carbón `#5E5D56`.
+
+## Datos a completar
+- `src/data/site.ts`: número de WhatsApp (`WHATSAPP`) y catálogo real (hoy es de muestra).

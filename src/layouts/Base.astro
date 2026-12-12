@@ -4,9 +4,12 @@ import '@fontsource/saira/600.css';
 import '@fontsource/saira/800.css';
 import saira800 from '@fontsource/saira/files/saira-latin-800-normal.woff2?url';
 import saira400 from '@fontsource/saira/files/saira-latin-400-normal.woff2?url';
+import Logo from '../components/Logo.astro';
+import { waLink } from '../data/site';
 const {
-  title = 'BRICO Industries',
-  description = 'BRICO Industries es la división industrial de BRICO Company: manufactura, procesos y tecnología bajo un mismo techo.',
+  title = 'BRICO · Hierro hecho en Paraguay',
+  description = 'Objetos y muebles de hierro diseñados y fabricados en Paraguay. Comprá del catálogo o diseñá el tuyo a medida.',
+  dark = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/og.png', Astro.site);
@@ -21,12 +24,12 @@ const og = new URL('/og.png', Astro.site);
   <link rel="canonical" href={canonical} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#1E2126" />
+  <meta name="theme-color" content="#F4F1E8" />
   <link rel="preload" href={saira800} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={saira400} as="font" type="font/woff2" crossorigin />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_PY" />
-  <meta property="og:site_name" content="BRICO Industries" />
+  <meta property="og:site_name" content="BRICO" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
@@ -37,44 +40,87 @@ const og = new URL('/og.png', Astro.site);
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'BRICO Industries',
+    name: 'BRICO',
     url: Astro.site?.toString(),
-    logo: new URL('/brico-logo-grafito.svg', Astro.site).toString(),
+    logo: new URL('/brico-logo-negro.svg', Astro.site).toString(),
     parentOrganization: { '@type': 'Organization', name: 'BRICO Company' },
+    areaServed: 'PY',
   })} />
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="hd">
+    <div class="wrap hbar">
+      <a href="/" class="brand" aria-label="BRICO, inicio"><Logo height={24} label="BRICO" /></a>
+      <nav aria-label="Principal"><ul>
+        <li><a href="/catalogo">Catálogo</a></li>
+        <li><a href="/lienzo">Lienzo</a></li>
+        <li><a href="/profesionales">Profesionales</a></li>
+        <li><a href="/nosotros">Nosotros</a></li>
+      </ul></nav>
+      <a class="btn sm" href={waLink('Hola BRICO, quiero hacer una consulta.')}>WhatsApp</a>
+    </div>
+  </header>
   <slot />
+  <footer class="ft">
+    <div class="wrap fgrid">
+      <div><Logo height={26} label="BRICO" /><p>Hierro diseñado y fabricado en Paraguay.</p></div>
+      <ul>
+        <li><a href="/catalogo">Catálogo</a></li><li><a href="/lienzo">Lienzo a medida</a></li>
+        <li><a href="/profesionales">Profesionales</a></li><li><a href="/nosotros">Nosotros</a></li><li><a href="/contacto">Contacto</a></li>
+      </ul>
+      <p class="copy">© {new Date().getFullYear()} BRICO. Una empresa de BRICO Company.</p>
+    </div>
+  </footer>
 </body>
 </html>
 
 <style is:global>
   :root {
-    --grafito: #1E2126;
-    --grafito-2: #2A2E35;
-    --acero: #8A929C;
-    --acero-osc: #5E6670;
-    --blanco: #F4F5F7;
-    --cobalto: #1F5BFF;
-    --cobalto-txt: #1A4FE0;
-    --w: 1240px;
-    color-scheme: light;
+    --ow: #F4F1E8; --ink: #1B1C19; --mg: #4B5E3C; --mg-d: #3C4C30; --pd: #D8D2C2; --mc: #A7B48E; --gr: #5E5D56; --card: #EBE6D9;
+    --w: 1240px; color-scheme: light;
   }
   *, *::before, *::after { box-sizing: border-box; min-width: 0; }
   html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  body {
-    margin: 0; background: var(--blanco); color: var(--grafito);
-    font: 17px/1.6 Saira, system-ui, -apple-system, 'Segoe UI', sans-serif;
-    overflow-x: clip; text-rendering: optimizeLegibility;
-  }
+  body { margin: 0; background: var(--ow); color: var(--ink); font: 17px/1.6 Saira, system-ui, -apple-system, 'Segoe UI', sans-serif; overflow-x: clip; }
   h1, h2, h3 { font-weight: 800; line-height: 1.05; margin: 0; text-wrap: balance; }
   p { margin: 0; }
   a { color: inherit; }
   img, svg { display: block; max-width: 100%; }
   .wrap { max-width: var(--w); margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
-  :focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; border-radius: 2px; }
-  .skip { position: absolute; left: 12px; top: -60px; background: var(--cobalto); color: #fff; padding: 10px 16px; z-index: 100; text-decoration: none; font-weight: 600; }
+  :focus-visible { outline: 3px solid var(--mg); outline-offset: 3px; border-radius: 2px; }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--mg); color: var(--ow); padding: 10px 16px; z-index: 100; text-decoration: none; font-weight: 600; }
   .skip:focus { top: 12px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; background: var(--mg); color: var(--ow); text-decoration: none; font: 600 16px/1 Saira, sans-serif; border: 0; border-radius: 999px; cursor: pointer; transition: background .15s; }
+  .btn:hover { background: var(--mg-d); }
+  .btn.sm { min-height: 44px; padding: 0 18px; }
+  .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .btn.line:hover { background: var(--ink); color: var(--ow); }
+  .hd { position: sticky; top: 0; z-index: 20; background: rgb(244 241 232 / .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--pd); }
+  .hbar { display: flex; align-items: center; gap: 20px; min-height: 68px; }
+  .brand { display: inline-flex; padding: 10px 0; }
+  .hd nav { margin-inline-start: auto; }
+  .hd ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+  .hd nav a { display: inline-block; padding: 12px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .hd nav a:hover { color: var(--mg); }
+  @media (max-width: 760px) { .hd nav { order: 3; width: 100%; margin: 0; overflow-x: auto; } .hbar { flex-wrap: wrap; gap: 0 12px; padding-bottom: 4px; } .hbar > .btn { margin-inline-start: auto; } .hd nav a { padding: 12px 10px; } }
+  .ft { background: var(--ink); color: var(--pd); padding-block: 48px; font-size: 15px; }
+  .ft svg { color: var(--ow); margin-bottom: 12px; }
+  .fgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .ft ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 4px; align-content: start; }
+  .ft ul a { display: inline-block; padding: 12px 10px; text-decoration: none; }
+  .ft ul a:hover { color: var(--mc); }
+  .copy { grid-column: 1 / -1; color: #A8A598; font-size: 14px; }
+  @media (max-width: 640px) { .fgrid { grid-template-columns: minmax(0, 1fr); } }
+  .sec { padding-block: clamp(56px, 8vw, 112px); }
+  .h2 { font-size: clamp(32px, 4.4vw, 52px); }
+  .sub { color: var(--gr); font-size: 18px; max-width: 52ch; margin-top: 14px; }
+  .note { color: var(--gr); font-size: 14px; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+      @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+    }
+  }
 </style>
