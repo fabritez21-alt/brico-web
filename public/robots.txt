@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brico-web.vercel.app/sitemap-index.xml

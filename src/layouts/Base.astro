@@ -1,0 +1,80 @@
+---
+import '@fontsource/saira/400.css';
+import '@fontsource/saira/600.css';
+import '@fontsource/saira/800.css';
+import saira800 from '@fontsource/saira/files/saira-latin-800-normal.woff2?url';
+import saira400 from '@fontsource/saira/files/saira-latin-400-normal.woff2?url';
+const {
+  title = 'BRICO Industries',
+  description = 'BRICO Industries es la división industrial de BRICO Company: manufactura, procesos y tecnología bajo un mismo techo.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.png', Astro.site);
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#1E2126" />
+  <link rel="preload" href={saira800} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={saira400} as="font" type="font/woff2" crossorigin />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_PY" />
+  <meta property="og:site_name" content="BRICO Industries" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'BRICO Industries',
+    url: Astro.site?.toString(),
+    logo: new URL('/brico-logo-grafito.svg', Astro.site).toString(),
+    parentOrganization: { '@type': 'Organization', name: 'BRICO Company' },
+  })} />
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <slot />
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --grafito: #1E2126;
+    --grafito-2: #2A2E35;
+    --acero: #8A929C;
+    --acero-osc: #5E6670;
+    --blanco: #F4F5F7;
+    --cobalto: #1F5BFF;
+    --cobalto-txt: #1A4FE0;
+    --w: 1240px;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    margin: 0; background: var(--blanco); color: var(--grafito);
+    font: 17px/1.6 Saira, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    overflow-x: clip; text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { font-weight: 800; line-height: 1.05; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+  .wrap { max-width: var(--w); margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+  :focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; border-radius: 2px; }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--cobalto); color: #fff; padding: 10px 16px; z-index: 100; text-decoration: none; font-weight: 600; }
+  .skip:focus { top: 12px; }
+</style>

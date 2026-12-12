@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+---
+<Base title="Página no encontrada · BRICO Industries" description="La página que buscás no existe o cambió de lugar. Volvé al inicio de BRICO Industries.">
+  <main id="main" class="nf">
+    <div class="wrap">
+      <Logo height={40} label="BRICO" />
+      <h1>Esta página no existe.</h1>
+      <p><a class="back" href="/">Volver al inicio</a></p>
+    </div>
+  </main>
+</Base>
+<style>
+  .nf { min-height: 100vh; display: grid; place-items: center; background: var(--grafito); color: var(--blanco); }
+  .nf .wrap { display: grid; gap: 24px; }
+  h1 { font-size: clamp(32px, 5vw, 52px); }
+  a.back { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--cobalto); color: #fff; text-decoration: none; font-weight: 600; border-radius: 4px; }
+</style>

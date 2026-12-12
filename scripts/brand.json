@@ -1,0 +1,6 @@
+{
+  "_doc": "Colores permitidos. Paleta oficial (brand guideline) + tonos neutros derivados del grafito y el acero. Cualquier otro color hace fallar el control.",
+  "palette": ["#1E2126", "#8A929C", "#F4F5F7", "#1F5BFF"],
+  "derived": ["#2A2E35", "#3B4149", "#2F343C", "#16191D", "#5E6670", "#4E555E", "#7A828C", "#A3AAB3", "#AEB4BC", "#C9CED4", "#D5D9DE", "#DCDFE3", "#E7E9EC", "#3D6BFF", "#1749D6", "#1A4FE0", "#FFFFFF", "#FFF"],
+  "fonts": ["Saira"]
+}

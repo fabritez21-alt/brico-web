@@ -1,0 +1,24 @@
+{
+  "name": "brico-web",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --port 4321",
+    "check": "node scripts/quality.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/saira": "^5.3.1",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.17.0",
+    "html-validate": "^11.28.0",
+    "linkinator": "^8.1.0",
+    "playwright": "^1.66.0"
+  }
+}
