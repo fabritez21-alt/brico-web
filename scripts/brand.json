@@ -1,6 +1,7 @@
 {
-  "_doc": "Colores permitidos. Paleta oficial (brand guideline) + tonos neutros derivados del grafito y el acero. Cualquier otro color hace fallar el control.",
-  "palette": ["#1E2126", "#8A929C", "#F4F5F7", "#1F5BFF"],
-  "derived": ["#2A2E35", "#3B4149", "#2F343C", "#16191D", "#5E6670", "#4E555E", "#7A828C", "#A3AAB3", "#AEB4BC", "#C9CED4", "#D5D9DE", "#DCDFE3", "#E7E9EC", "#3D6BFF", "#1749D6", "#1A4FE0", "#FFFFFF", "#FFF"],
+  "_doc": "Colores permitidos. Paleta oficial (brand guideline) + materiales de ilustración (madera, luz). Cualquier otro color hace fallar el control.",
+  "palette": ["#F4F1E8", "#1B1C19", "#4B5E3C", "#D8D2C2", "#A7B48E", "#5E5D56"],
+  "derived": ["#3C4C30", "#EBE6D9", "#C9C3B3", "#A8A598", "#3A3B37", "#FFFDF8", "#FFFFFF", "#FFF"],
+  "materials": ["#A67C52", "#8A6440", "#E9C27A"],
   "fonts": ["Saira"]
 }

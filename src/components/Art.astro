@@ -1,0 +1,73 @@
+---
+// Ilustraciones de producto: chapa negra, madera y luz cálida. Reemplazar por fotos reales cuando existan.
+const { type, label } = Astro.props;
+const K = '#1B1C19', W = '#A67C52', W2 = '#8A6440', M = '#4B5E3C', M2 = '#A7B48E', L = '#E9C27A';
+---
+<svg viewBox="0 0 400 300" role="img" aria-label={label} class="art">
+  {type === 'manguera' && (<g>
+    <rect x="170" y="40" width="60" height="90" rx="3" fill={K} />
+    <path d="M200 130 v20 q0 30 -30 30 h-20" stroke={K} stroke-width="14" fill="none" />
+    {[0, 1, 2, 3].map((i) => <ellipse cx="200" cy={170 + i * 4} rx={78 - i * 3} ry={46 - i * 2} stroke={M} stroke-width="11" fill="none" />)}
+    <path d="M122 175 q-20 60 30 80 h80" stroke={M} stroke-width="11" fill="none" />
+    <circle cx="200" cy="58" r="5" fill="#3A3B37" />
+  </g>)}
+  {type === 'espiral' && (<g>
+    <path d="M130 250 L200 120 L270 250" stroke={K} stroke-width="12" fill="none" />
+    <rect x="120" y="248" width="160" height="10" fill={K} />
+    <path d="M200 135 m0 0 a10 10 0 1 1 10 10 a22 22 0 1 1 -22 -22 a34 34 0 1 1 34 34 a46 46 0 1 1 -46 -46" stroke={M} stroke-width="7" fill="none" />
+    <path d="M200 120 q-8 -30 6 -50 q10 -16 -4 -34" stroke="#C9C3B3" stroke-width="3" fill="none" />
+  </g>)}
+  {type === 'macetero' && (<g>
+    <path d="M150 270 L185 120 M250 270 L215 120 M200 270 V120" stroke={K} stroke-width="5" fill="none" />
+    <path d="M168 120 h64 l-8 40 h-48 z" fill="#C9C3B3" />
+    <path d="M200 120 q-30 -40 -60 -40 q30 10 60 40 M200 120 q10 -60 40 -80 q-20 30 -40 80 M200 120 q30 -30 70 -20 q-40 0 -70 20" fill={M} stroke={M} stroke-width="4" />
+  </g>)}
+  {type === 'lena' && (<g>
+    <path d="M110 60 V260 M290 60 V260 M110 260 H290 M110 60 h30 M290 60 h-30" stroke={K} stroke-width="12" fill="none" />
+    {[[150,240],[190,240],[230,240],[270,240],[170,205],[210,205],[250,205],[150,170],[190,170],[230,170],[270,170],[170,135],[210,135],[250,135]].map(([x, y]) => (
+      <g><circle cx={x} cy={y} r="18" fill={W} /><circle cx={x} cy={y} r="9" fill="none" stroke={W2} stroke-width="3" /></g>
+    ))}
+  </g>)}
+  {type === 'incienso' && (<g>
+    <rect x="90" y="215" width="220" height="26" rx="3" fill={W} />
+    <path d="M110 215 V200 H290 V215" fill={K} />
+    <path d="M250 200 L150 120" stroke={W2} stroke-width="4" />
+    <circle cx="150" cy="120" r="4" fill={L} />
+    <path d="M150 116 q-12 -22 4 -40 q14 -16 -2 -40" stroke="#C9C3B3" stroke-width="3" fill="none" />
+  </g>)}
+  {type === 'perchero' && (<g>
+    <rect x="192" y="20" width="16" height="260" fill={K} />
+    {[50, 100, 150, 200].map((y, i) => <path d={i % 2 ? `M208 ${y + 40} L250 ${y}` : `M192 ${y + 40} L150 ${y}`} stroke={K} stroke-width="10" stroke-linecap="square" />)}
+    <path d="M250 100 q20 40 0 120 h-30 q-14 -60 30 -120" fill={M} />
+  </g>)}
+  {type === 'papel' && (<g>
+    <rect x="130" y="90" width="140" height="10" fill={K} />
+    <rect x="130" y="76" width="140" height="14" fill={W} />
+    <path d="M140 100 V170 M260 100 V170" stroke={K} stroke-width="8" />
+    <rect x="160" y="120" width="80" height="90" rx="40" fill="#FFFDF8" stroke="#C9C3B3" stroke-width="2" />
+    <rect x="215" y="36" width="34" height="40" rx="5" fill={K} />
+  </g>)}
+  {type === 'estante' && (<g>
+    <rect x="60" y="170" width="280" height="20" fill={W} />
+    <rect x="60" y="190" width="280" height="8" fill={K} />
+    <rect x="90" y="110" width="44" height="60" rx="4" fill="#C9C3B3" />
+    <path d="M112 110 q-30 -40 -10 -70 q10 30 10 70 q10 -50 40 -60 q-20 30 -40 60" fill={M} />
+    <rect x="200" y="120" width="16" height="50" fill={K} /><rect x="222" y="105" width="16" height="65" fill={M2} /><rect x="244" y="128" width="16" height="42" fill={W2} />
+  </g>)}
+  {type === 'herramientas' && (<g>
+    <rect x="50" y="70" width="300" height="14" fill={K} />
+    {[90, 150, 210, 270, 320].map((x) => <path d={`M${x} 84 v16`} stroke={K} stroke-width="6" />)}
+    <path d="M90 100 v110 M78 100 h24" stroke={W2} stroke-width="8" />
+    <path d="M150 100 v90 M140 190 h20 v40 h-20 z" stroke={K} stroke-width="6" fill={M} />
+    <path d="M210 100 v120 l-14 30 M210 220 l14 30" stroke={K} stroke-width="6" fill="none" />
+    <circle cx="270" cy="130" r="26" stroke={K} stroke-width="8" fill="none" />
+    <path d="M320 100 v100" stroke={W} stroke-width="12" />
+  </g>)}
+  {type === 'mesa' && (<g>
+    <rect x="120" y="100" width="160" height="16" fill={W} />
+    <path d="M128 116 V260 M272 116 V260 M128 252 H272" stroke={K} stroke-width="10" fill="none" />
+    <rect x="160" y="70" width="34" height="30" rx="4" fill="#C9C3B3" />
+    <circle cx="240" cy="92" r="10" fill={L} opacity=".9" />
+  </g>)}
+</svg>
+<style>.art { width: 100%; height: auto; display: block; }</style>

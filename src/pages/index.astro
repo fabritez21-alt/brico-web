@@ -1,191 +1,181 @@
 ---
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
-import Plant from '../components/Plant.astro';
+import Art from '../components/Art.astro';
+import Sketch from '../components/Sketch.astro';
+import { products, categories } from '../data/site';
 
-const nav = [
-  ['Qué es', '#que-es'],
-  ['Áreas', '#areas'],
-  ['La planta', '#planta'],
+const wall = ['manguera', 'estante', 'perchero', 'incienso', 'espiral'];
+const ideas = [
+  ['Hecho acá', 'Diseñamos y fabricamos en nuestro taller en Paraguay. Sin intermediarios.'],
+  ['Para siempre', 'Hierro y pintura epoxi. No se quiebra, no se dobla y no pasa de moda.'],
+  ['A escala', 'Precio por unidad para tu casa y precio por cantidad para tu comercio.'],
 ];
-const divisions = [
-  { name: 'BRICO Industries', note: 'Manufactura, procesos y tecnología', here: true },
-  { name: 'Importaciones', note: 'Abastecimiento y comercio exterior' },
-  { name: 'Servicios', note: 'Soporte y servicios a empresas' },
+const problems = [
+  { p: 'La manguera tirada en el piso.', s: 'porta-manguera' },
+  { p: 'Las herramientas que nunca aparecen.', s: 'porta-herramientas' },
+  { p: 'La leña mojada al lado del quincho.', s: 'porta-lena' },
+  { p: 'Ceniza de incienso sobre el mueble.', s: 'porta-inciensos' },
+].map((x) => ({ ...x, prod: products.find((p) => p.slug === x.s)! }));
+const steps = [
+  ['Elegí o dibujá', 'Del catálogo o desde el Lienzo, con tus medidas.'],
+  ['Cotizamos', 'Te respondemos por WhatsApp con precio y plazo.'],
+  ['Fabricamos', 'Cortamos, soldamos y pintamos en nuestro taller.'],
+  ['Te llega', 'Entrega en todo el país.'],
 ];
-const areas = [
-  { t: 'Manufactura', d: 'Líneas de producción propias con control de calidad en cada etapa, del insumo al producto terminado.' },
-  { t: 'Procesos', d: 'Ingeniería de procesos para producir más con menos: medición, estandarización y mejora continua.' },
-  { t: 'Tecnología', d: 'Automatización, datos de planta en tiempo real y mantenimiento planificado de cada equipo.' },
-];
-const figures = [
-  ['22 m', 'altura de la torre'],
-  ['14 m', 'altura de la nave'],
-  ['26 m', 'frente de acceso'],
-];
+const catArt: Record<string, string> = { jardin: 'manguera', hogar: 'estante', taller: 'herramientas', muebles: 'mesa' };
 ---
 <Base>
-  <header class="top">
-    <div class="wrap bar">
-      <a href="/" class="brand" aria-label="BRICO Industries, inicio"><Logo height={26} label="BRICO" /></a>
-      <nav aria-label="Principal">
-        <ul>
-          {nav.map(([t, h]) => <li><a href={h}>{t}</a></li>)}
-        </ul>
-      </nav>
-      <a class="btn" href="#contacto">Contacto</a>
-    </div>
-  </header>
-
   <main id="main">
     <section class="hero">
-      <div class="wrap hero-in">
-        <div class="hero-txt">
-          <p class="kicker">BRICO Industries</p>
-          <h1>Una industria con todas las letras.</h1>
-          <p class="lead">La división industrial de BRICO Company. Manufactura, procesos y tecnología bajo un mismo techo.</p>
+      <div class="wrap hgrid">
+        <div class="htxt">
+          <h1>Hierro que resuelve.</h1>
+          <p class="lead">Objetos y muebles de hierro diseñados y fabricados en Paraguay. Elegí del catálogo o dibujá el tuyo y lo hacemos a medida.</p>
           <div class="ctas">
-            <a class="btn" href="#contacto">Hablemos</a>
-            <a class="btn ghost" href="#planta">Ver la planta</a>
+            <a class="btn" href="/catalogo">Ver catálogo</a>
+            <a class="btn line" href="/lienzo">Diseñá el tuyo</a>
           </div>
         </div>
-        <div class="hero-pic"><Plant /></div>
+        <div class="wall" role="group" aria-label="Productos BRICO en una pared">
+          {wall.map((t, i) => (
+            <div class={`w w${i}`}><Art type={t} label={products.find((p) => p.art === t)?.name} /></div>
+          ))}
+          <div class="glow" aria-hidden="true"></div>
+        </div>
       </div>
     </section>
 
-    <section id="que-es" class="sec">
-      <div class="wrap two">
-        <div>
-          <h2>Parte de BRICO Company</h2>
-          <p class="body">BRICO Company es la compañía central. Desde ahí se coordinan sus divisiones, y BRICO Industries es la que produce.</p>
-        </div>
-        <ol class="org" aria-label="Divisiones de BRICO Company">
-          <li class="root">BRICO Company</li>
-          {divisions.map((d) => (
-            <li class:list={['div', { here: d.here }]}>
-              <strong>{d.name}</strong>
-              <span>{d.note}</span>
+    <section class="sec">
+      <div class="wrap">
+        <h2 class="h2 rise">Hacemos objetos de hierro para problemas de todos los días.</h2>
+        <ul class="ideas">
+          {ideas.map(([t, d]) => <li class="rise"><h3>{t}</h3><p>{d}</p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec alt">
+      <div class="wrap">
+        <h2 class="h2">¿Te suena?</h2>
+        <p class="sub">Cada producto nace de una molestia concreta. Tocá una para ver la solución.</p>
+        <ul class="probs">
+          {problems.map(({ p, prod }) => (
+            <li>
+              <a class="prob" href={`/producto/${prod.slug}`}>
+                <span class="pq">{p}</span>
+                <span class="pa"><Art type={prod.art} label={prod.name} /></span>
+                <span class="ps">{prod.name} →</span>
+              </a>
             </li>
           ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <h2 class="h2">Para cada lugar</h2>
+        <ul class="cats">
+          {categories.map((c) => (
+            <li class="rise"><a href={`/catalogo#${c.id}`}><Art type={catArt[c.id]} label={c.name} /><span>{c.name}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec alt">
+      <div class="wrap lgrid">
+        <div>
+          <h2 class="h2">Si no existe, lo dibujás.</h2>
+          <p class="sub">Probalo: cada trazo se convierte en un caño de hierro. En el Lienzo completo sumás medidas y nos lo mandás para cotizar.</p>
+          <a class="btn" href="/lienzo">Abrir el Lienzo</a>
+        </div>
+        <Sketch id="teaser" />
+      </div>
+    </section>
+
+    <section class="pro">
+      <div class="wrap pgrid">
+        <div>
+          <p class="pk">Para arquitectos y constructoras</p>
+          <h2 class="h2">Líneas de mobiliario en hierro para tu proyecto.</h2>
+        </div>
+        <div>
+          <p class="psub">Contanos el proyecto y desarrollamos piezas que sigan tu línea de diseño, con producción por volumen y plazos de obra.</p>
+          <a class="btn light" href="/profesionales">Presentar un proyecto</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <h2 class="h2">Cómo trabajamos</h2>
+        <ol class="steps">
+          {steps.map(([t, d], i) => <li class="rise"><span class="sn" aria-hidden="true">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}
         </ol>
       </div>
     </section>
-
-    <section id="areas" class="sec alt">
-      <div class="wrap">
-        <h2>Tres áreas, una sola planta</h2>
-        <ul class="areas">
-          {areas.map((a, i) => (
-            <li>
-              <span class="n" aria-hidden="true">{String(i + 1)}</span>
-              <h3>{a.t}</h3>
-              <p>{a.d}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <section id="planta" class="sec dark">
-      <div class="wrap two">
-        <div>
-          <h2>Una planta pensada a escala</h2>
-          <p class="body">Torre de oficinas en la esquina, nave principal de producción y un acceso amplio al frente, con estacionamiento propio.</p>
-        </div>
-        <dl class="figs">
-          {figures.map(([v, l]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}
-        </dl>
-      </div>
-    </section>
-
-    <section id="contacto" class="sec contact">
-      <div class="wrap two">
-        <div>
-          <h2>Contacto</h2>
-          <p class="body">Para propuestas, proveedores o trabajo en BRICO Industries, escribinos.</p>
-        </div>
-        <div class="card">
-          <p class="lbl">Email</p>
-          <p class="val tbd">A definir</p>
-          <p class="lbl">Ubicación</p>
-          <p class="val tbd">A definir</p>
-        </div>
-      </div>
-    </section>
   </main>
-
-  <footer class="foot">
-    <div class="wrap fbar">
-      <Logo height={22} label="BRICO" />
-      <p>© {new Date().getFullYear()} BRICO Industries. Una división de BRICO Company.</p>
-    </div>
-  </footer>
 </Base>
 
 <style>
-  .top { position: sticky; top: 0; z-index: 10; background: rgb(30 33 38 / .96); color: var(--blanco); backdrop-filter: blur(8px); }
-  .bar { display: flex; align-items: center; gap: 24px; min-height: 68px; }
-  .brand { display: inline-flex; padding: 9px 0; }
-  nav { margin-inline-start: auto; }
-  nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-  nav a { display: inline-block; padding: 12px 12px; text-decoration: none; font-weight: 600; font-size: 15px; color: #D5D9DE; }
-  nav a:hover { color: #fff; }
-  @media (max-width: 680px) { nav { display: none; } .bar > .btn { margin-inline-start: auto; } }
-
-  .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; background: var(--cobalto); color: #fff; text-decoration: none; font-weight: 600; border-radius: 4px; transition: background .15s; }
-  .btn:hover { background: #1749D6; }
-  .btn.ghost { background: transparent; box-shadow: inset 0 0 0 2px #5E6670; }
-  .btn.ghost:hover { box-shadow: inset 0 0 0 2px var(--blanco); }
-
-  .hero { background: var(--grafito); color: var(--blanco); padding-block: clamp(40px, 7vw, 88px) 0; overflow: hidden; }
-  .hero-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: end; }
-  .hero-txt { padding-bottom: clamp(32px, 6vw, 80px); }
-  .kicker { color: var(--acero); font-weight: 600; margin-bottom: 14px; }
-  h1 { font-size: clamp(40px, 6vw, 68px); }
-  .lead { font-size: clamp(18px, 1.6vw, 20px); color: #C9CED4; margin-top: 20px; max-width: 34ch; }
+  .hero { padding-block: clamp(32px, 6vw, 72px); overflow: hidden; }
+  .hgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  h1 { font-size: clamp(48px, 8vw, 96px); letter-spacing: -.01em; }
+  .lead { font-size: clamp(18px, 1.7vw, 21px); color: var(--gr); margin-top: 22px; max-width: 38ch; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  .hero-pic { margin-inline-end: calc(-1 * clamp(16px, 4vw, 32px)); }
-  @media (max-width: 900px) {
-    .hero-in { grid-template-columns: minmax(0, 1fr); }
-    .hero-txt { padding-bottom: 0; }
-    .hero-pic { margin-inline: calc(-1 * clamp(16px, 4vw, 32px)); }
+  .wall { position: relative; aspect-ratio: 1 / 1; background: var(--card); border-radius: 24px; overflow: hidden; }
+  .w { position: absolute; width: 40%; }
+  .w0 { left: 4%; top: 6%; } .w1 { right: 3%; top: 4%; width: 48%; } .w2 { left: 38%; top: 30%; width: 30%; }
+  .w3 { left: 2%; bottom: 6%; width: 44%; } .w4 { right: 4%; bottom: 4%; }
+  .glow { position: absolute; inset: auto 10% -30% 10%; height: 60%; background: radial-gradient(closest-side, rgb(233 194 122 / .35), transparent); pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .w { animation: float 7s ease-in-out infinite; }
+    .w1 { animation-delay: -2s; } .w2 { animation-delay: -4s; } .w3 { animation-delay: -1s; } .w4 { animation-delay: -5s; }
+    @keyframes float { 50% { transform: translateY(-10px); } }
   }
+  @media (max-width: 860px) { .hgrid { grid-template-columns: minmax(0, 1fr); } }
 
-  .sec { padding-block: clamp(56px, 8vw, 104px); }
-  .sec h2 { font-size: clamp(32px, 4vw, 48px); }
-  .body { margin-top: 16px; max-width: 46ch; color: var(--acero-osc); font-size: 18px; }
-  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-  @media (max-width: 820px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  .ideas { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .ideas li { border-top: 3px solid var(--ink); padding-top: 18px; }
+  .ideas h3 { font-size: 26px; }
+  .ideas p { color: var(--gr); margin-top: 8px; }
+  @media (max-width: 760px) { .ideas { grid-template-columns: minmax(0, 1fr); } }
 
-  .org { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .org .root { grid-column: 1 / -1; background: var(--grafito); color: var(--blanco); font-weight: 800; font-size: 20px; padding: 18px 20px; border-radius: 4px; position: relative; }
-  .org .div { background: #fff; border: 1px solid #DCDFE3; border-radius: 4px; padding: 16px; display: grid; gap: 4px; }
-  .org .div strong { font-size: 17px; line-height: 1.2; }
-  .org .div span { font-size: 14px; color: var(--acero-osc); line-height: 1.35; }
-  .org .here { border: 2px solid var(--cobalto); }
-  @media (max-width: 520px) { .org { grid-template-columns: minmax(0, 1fr); } }
+  .alt { background: var(--card); }
+  .probs { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .prob { display: flex; flex-direction: column; height: 100%; background: var(--ow); border-radius: 16px; padding: 22px; text-decoration: none; overflow: hidden; }
+  .pq { font-weight: 800; font-size: 22px; line-height: 1.15; }
+  .pa { display: block; margin: 12px -10px 0; transition: transform .35s, opacity .35s; }
+  .ps { margin-top: auto; padding-top: 8px; color: var(--mg); font-weight: 600; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .prob .pa { opacity: .25; transform: translateY(24px) scale(.94); }
+    .prob:hover .pa, .prob:focus-visible .pa { opacity: 1; transform: none; }
+  }
+  @media (max-width: 960px) { .probs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .probs { grid-template-columns: minmax(0, 1fr); } }
 
-  .alt { background: #E7E9EC; }
-  .areas { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .areas li { background: #fff; padding: 28px; border-radius: 4px; }
-  .areas .n { display: inline-grid; place-items: center; width: 40px; height: 40px; background: var(--grafito); color: #fff; font-weight: 800; border-radius: 4px; }
-  .areas h3 { font-size: 26px; margin-top: 20px; }
-  .areas p { margin-top: 10px; color: var(--acero-osc); }
-  @media (max-width: 820px) { .areas { grid-template-columns: minmax(0, 1fr); } }
+  .cats { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .cats a { display: block; background: var(--card); border-radius: 16px; padding: 12px 12px 18px; text-decoration: none; transition: transform .2s; }
+  .cats a:hover { transform: translateY(-4px); }
+  .cats span { display: block; font-weight: 800; font-size: 22px; padding-inline: 8px; }
+  @media (max-width: 760px) { .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-  .dark { background: var(--grafito); color: var(--blanco); }
-  .dark .body { color: #C9CED4; }
-  .figs { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .figs div { border-top: 4px solid var(--cobalto); padding-top: 14px; display: flex; flex-direction: column-reverse; }
-  .figs dd { margin: 0; font-size: clamp(40px, 5vw, 60px); font-weight: 800; line-height: 1; }
-  .figs dt { color: #AEB4BC; margin-top: 8px; font-size: 15px; }
+  .lgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .lgrid .btn { margin-top: 28px; }
+  @media (max-width: 860px) { .lgrid { grid-template-columns: minmax(0, 1fr); } }
 
-  .card { background: #fff; border: 1px solid #DCDFE3; border-radius: 4px; padding: 28px; display: grid; gap: 4px; }
-  .lbl { color: var(--acero-osc); font-size: 14px; font-weight: 600; }
-  .tbd { color: var(--acero-osc); }
-  .val { font-size: 22px; font-weight: 600; margin-bottom: 14px; overflow-wrap: anywhere; }
+  .pro { background: var(--ink); color: var(--ow); padding-block: clamp(56px, 8vw, 112px); }
+  .pgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+  .pk { color: var(--mc); font-weight: 600; margin-bottom: 14px; }
+  .psub { color: var(--pd); font-size: 18px; margin-bottom: 28px; }
+  .btn.light { background: var(--ow); color: var(--ink); }
+  .btn.light:hover { background: var(--mc); }
+  @media (max-width: 760px) { .pgrid { grid-template-columns: minmax(0, 1fr); } }
 
-  .foot { background: var(--grafito); color: #C9CED4; padding-block: 36px; font-size: 14px; }
-  .fbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-  .fbar svg { color: var(--blanco); }
+  .steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .sn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--mg); color: var(--ow); font-weight: 800; }
+  .steps h3 { font-size: 22px; margin-top: 16px; }
+  .steps p { color: var(--gr); margin-top: 6px; }
+  @media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Nosotros · BRICO" description="BRICO diseña y fabrica objetos y muebles de hierro en Paraguay. Parte de BRICO Company, con la mirada puesta en una industria a escala.">
+  <main id="main" class="wrap ns">
+    <h1>Nosotros</h1>
+    <div class="cols">
+      <p class="big">Creemos que un buen objeto de hierro dura toda la vida. Por eso lo diseñamos simple y lo fabricamos bien.</p>
+      <div class="txt">
+        <p>BRICO nace en Paraguay para llevar el trabajo en hierro a escala: productos pensados para resolver necesidades reales, fabricados en serie y a precio justo, sin perder el detalle del oficio.</p>
+        <p>Somos parte de BRICO Company. Hoy trabajamos para casas, comercios y estudios de arquitectura. Mañana, para ferreterías y supermercados de todo el país.</p>
+      </div>
+    </div>
+    <p class="note">Texto de muestra para revisar.</p>
+  </main>
+</Base>
+<style>
+  .ns { padding-block: 40px 112px; }
+  h1 { font-size: clamp(44px, 6vw, 72px); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); margin: 40px 0 24px; }
+  .big { font-size: clamp(26px, 3vw, 36px); font-weight: 600; line-height: 1.2; }
+  .txt { display: grid; gap: 16px; color: var(--gr); font-size: 18px; }
+  @media (max-width: 820px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+</style>

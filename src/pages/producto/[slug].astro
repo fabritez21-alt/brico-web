@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import { products, categories, gs, waLink } from '../../data/site';
+export function getStaticPaths() { return products.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const cat = categories.find((c) => c.id === p.cat)!.name;
+const msg = `Hola BRICO, quiero pedir: ${p.name}. Cantidad: `;
+---
+<Base title={`${p.name} · BRICO`} description={`${p.pitch} ${p.size}. Hecho en Paraguay por BRICO.`.slice(0, 158)}>
+  <main id="main" class="wrap pd">
+    <nav aria-label="Ruta" class="crumb"><a href="/catalogo">Catálogo</a> / <a href={`/catalogo#${p.cat}`}>{cat}</a></nav>
+    <div class="pgrid">
+      <div class="pic"><Art type={p.art} label={p.name} /></div>
+      <div class="info">
+        <h1>{p.name}</h1>
+        <p class="pitch">{p.pitch}</p>
+        <p class="price">{gs(p.price)}</p>
+        <p class="bulk">Desde {p.bulk.min} unidades: {gs(p.bulk.price)} c/u</p>
+        <div class="buy">
+          <label for="qty">Cantidad</label>
+          <div class="qty"><button type="button" data-d="-1" aria-label="Menos">−</button><input id="qty" type="number" min="1" value="1" inputmode="numeric" /><button type="button" data-d="1" aria-label="Más">+</button></div>
+          <a class="btn" id="order" data-msg={msg} data-base={waLink('x')} href={waLink(msg + '1')}>Pedir por WhatsApp</a>
+          <p class="total" id="total" aria-live="polite">Total: {gs(p.price)}</p>
+        </div>
+        <dl class="spec">
+          <div><dt>Medidas</dt><dd>{p.size}</dd></div>
+          <div><dt>Terminación</dt><dd>{p.finish}</dd></div>
+          <div><dt>Fabricación</dt><dd>En nuestro taller, Paraguay</dd></div>
+        </dl>
+        <p class="note">Ilustración, precio y medidas de muestra.</p>
+      </div>
+    </div>
+  </main>
+</Base>
+<style>
+  .pd { padding-block: 24px 96px; }
+  .crumb { font-size: 15px; color: var(--gr); margin-bottom: 16px; }
+  .crumb a { display: inline-block; padding: 12px 4px; }
+  .pgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+  .pic { background: var(--card); border-radius: 24px; padding: 16px; }
+  h1 { font-size: clamp(36px, 5vw, 56px); }
+  .pitch { color: var(--gr); font-size: 19px; margin-top: 14px; }
+  .price { font-size: 32px; font-weight: 800; margin-top: 24px; }
+  .bulk { color: var(--mg); font-weight: 600; }
+  .buy { display: grid; gap: 10px; margin-top: 24px; justify-items: start; }
+  .buy label { font-weight: 600; }
+  .qty { display: flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
+  .qty button { width: 48px; min-height: 48px; border: 0; background: transparent; font: 600 22px Saira, sans-serif; cursor: pointer; color: var(--ink); }
+  .qty input { width: 64px; border: 0; text-align: center; font: 600 18px Saira, sans-serif; background: transparent; color: var(--ink); -moz-appearance: textfield; }
+  .qty input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .total { color: var(--gr); }
+  .spec { margin: 32px 0 16px; border-top: 1px solid var(--pd); }
+  .spec div { display: grid; grid-template-columns: 9em minmax(0, 1fr); padding: 12px 0; border-bottom: 1px solid var(--pd); }
+  .spec dt { color: var(--gr); } .spec dd { margin: 0; font-weight: 600; }
+  @media (max-width: 820px) { .pgrid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+  const q = document.getElementById('qty') as HTMLInputElement;
+  const a = document.getElementById('order') as HTMLAnchorElement;
+  const t = document.getElementById('total')!;
+  const price = Number(document.querySelector<HTMLElement>('.price')!.textContent!.replace(/\D/g, ''));
+  const bulk = document.querySelector<HTMLElement>('.bulk')!.textContent!.match(/(\d+) unidades: Gs\. ([\d.]+)/)!;
+  const min = Number(bulk[1]), bp = Number(bulk[2].replace(/\D/g, ''));
+  const upd = () => {
+    const n = Math.max(1, Math.floor(Number(q.value) || 1)); q.value = String(n);
+    const tot = n * (n >= min ? bp : price);
+    t.textContent = 'Total: Gs. ' + tot.toLocaleString('es-PY') + (n >= min ? ' (precio por cantidad)' : '');
+    if (a.dataset.base!.startsWith('https')) a.href = a.dataset.base!.replace(/text=.*/, 'text=' + encodeURIComponent(a.dataset.msg + n));
+  };
+  document.querySelectorAll<HTMLButtonElement>('.qty button').forEach((b) => b.addEventListener('click', () => { q.value = String(Number(q.value) + Number(b.dataset.d)); upd(); }));
+  q.addEventListener('input', upd);
+</script>

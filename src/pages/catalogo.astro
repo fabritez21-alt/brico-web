@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import { products, categories, gs } from '../data/site';
+---
+<Base title="Catálogo · BRICO" description="Porta mangueras, porta herramientas, estantes, percheros y muebles de hierro fabricados en Paraguay. Precio por unidad y por cantidad.">
+  <main id="main" class="wrap cat">
+    <h1>Catálogo</h1>
+    <p class="note">Productos y precios de muestra mientras cargamos el catálogo real.</p>
+    <div class="filters" role="group" aria-label="Filtrar por categoría">
+      <button type="button" class="f" data-f="todo" aria-pressed="true">Todo</button>
+      {categories.map((c) => <button type="button" class="f" data-f={c.id} aria-pressed="false">{c.name}</button>)}
+    </div>
+    <ul class="grid">
+      {products.map((p) => (
+        <li data-cat={p.cat}>
+          <a href={`/producto/${p.slug}`} class="card">
+            <span class="pic"><Art type={p.art} label={p.name} /></span>
+            <span class="nm">{p.name}</span>
+            <span class="pr">{gs(p.price)}</span>
+            <span class="bk">Desde {p.bulk.min} u.: {gs(p.bulk.price)} c/u</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>
+<style>
+  .cat { padding-block: 40px 96px; }
+  h1 { font-size: clamp(44px, 6vw, 72px); }
+  .note { margin-top: 8px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0; }
+  .f { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid var(--ink); background: transparent; color: var(--ink); font: 600 15px Saira, sans-serif; cursor: pointer; }
+  .f[aria-pressed=true] { background: var(--ink); color: var(--ow); }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+  .grid li[hidden] { display: none; }
+  .card { display: flex; flex-direction: column; text-decoration: none; height: 100%; }
+  .pic { display: block; background: var(--card); border-radius: 16px; padding: 8px; transition: transform .2s; }
+  .card:hover .pic { transform: translateY(-4px); }
+  .nm { font-weight: 800; font-size: 20px; line-height: 1.2; margin-top: 14px; }
+  .pr { font-weight: 600; margin-top: 4px; }
+  .bk { color: var(--mg); font-size: 14px; font-weight: 600; }
+</style>
+<script>
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.f')];
+  const items = [...document.querySelectorAll<HTMLElement>('.grid li')];
+  const apply = (f: string) => {
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    items.forEach((i) => (i.hidden = f !== 'todo' && i.dataset.cat !== f));
+  };
+  btns.forEach((b) => b.addEventListener('click', () => { apply(b.dataset.f!); history.replaceState(null, '', b.dataset.f === 'todo' ? location.pathname : '#' + b.dataset.f); }));
+  const h = location.hash.slice(1); if (btns.some((b) => b.dataset.f === h)) apply(h);
+</script>

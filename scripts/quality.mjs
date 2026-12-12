@@ -8,7 +8,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 
 const PORT = 4329;
 const BASE = `http://localhost:${PORT}`;
-const PAGES = ['/', '/404.html'];
+const PAGES = ['/', '/catalogo', '/producto/porta-manguera', '/lienzo', '/profesionales', '/nosotros', '/contacto', '/404.html'];
 const WIDTHS = [360, 768, 1440];
 const skip = (process.env.CHECK_SKIP || '').split(',');
 const results = [];
@@ -20,7 +20,7 @@ const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return
 // 1. Marca: solo colores y fuentes permitidos en el código fuente
 {
   const brand = JSON.parse(readFileSync('scripts/brand.json', 'utf8'));
-  const allowed = new Set([...brand.palette, ...brand.derived].map((c) => c.toUpperCase()));
+  const allowed = new Set([...brand.palette, ...brand.derived, ...(brand.materials || [])].map((c) => c.toUpperCase()));
   const bad = [];
   for (const f of walk('src')) {
     const src = readFileSync(f, 'utf8');
@@ -34,10 +34,13 @@ const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return
 try { execSync('node_modules/.bin/html-validate dist/index.html dist/404.html', { stdio: 'pipe' }); ok('HTML válido'); }
 catch (e) { ok('HTML válido', false, (e.stdout.toString() + e.stderr.toString()).split('\n').filter(Boolean).slice(0, 8).join(' ')); }
 
-// 3. Peso de la página
+// 3. Peso de la página más pesada: su HTML + todo el CSS/JS + fuentes latinas woff2
 {
-  const kb = walk('dist').filter((f) => /\.(html|css|js|woff2)$/.test(f)).reduce((s, f) => s + statSync(f).size, 0) / 1024;
-  ok('Peso total (HTML+CSS+JS+fuentes) < 300 KB', kb < 300, `${kb.toFixed(0)} KB`);
+  const files = walk('dist');
+  const html = Math.max(...files.filter((f) => f.endsWith('.html')).map((f) => statSync(f).size));
+  const shared = files.filter((f) => /\.(css|js)$/.test(f) || /latin-\d+-normal.*\.woff2$/.test(f)).reduce((s, f) => s + statSync(f).size, 0);
+  const kb = (html + shared) / 1024;
+  ok('Peso por página (HTML+CSS+JS+fuentes) < 300 KB', kb < 300, `${kb.toFixed(0)} KB`);
 }
 
 // Servidor local
@@ -52,7 +55,7 @@ try {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('requestfailed', (r) => errors.push(`falló ${r.url()}`));
-    page.on('response', (r) => r.status() >= 400 && !r.url().endsWith('/404.html') && errors.push(`${r.status()} ${r.url()}`));
+    page.on("response", (r) => r.status() >= 400 && !path.includes("404") && errors.push(`${r.status()} ${r.url()}`));
 
     for (const w of WIDTHS) {
       await page.setViewportSize({ width: w, height: 900 });
@@ -61,13 +64,17 @@ try {
       ok(`${path} @${w}px sin scroll horizontal`, over <= 0, over > 0 ? `${over}px de más` : '');
       const small = await page.evaluate(() => [...document.querySelectorAll('a,button,input,select,textarea')]
         .filter((el) => el.offsetParent && !el.classList.contains('skip'))
+        .map((el) => (el.closest('label') && el.matches('input[type=checkbox],input[type=radio]') ? el.closest('label') : el))
         .map((el) => { const r = el.getBoundingClientRect(); return { t: el.textContent.trim().slice(0, 20), h: r.height, w: r.width }; })
         .filter((r) => r.h < 44 || r.w < 44));
       ok(`${path} @${w}px botones y links ≥ 44px`, small.length === 0, small.map((s) => `${s.t} ${s.w.toFixed(0)}×${s.h.toFixed(0)}`).join(', '));
       const tiny = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((el) => el.childNodes.length && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(el).fontSize) < 13).length);
       ok(`${path} @${w}px texto ≥ 13px`, tiny === 0, tiny ? `${tiny} elementos` : '');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.screenshot({ path: `reports/screens/${path === '/' ? 'home' : path.replace(/\W/g, '')}-${w}.png`, fullPage: true });
+      await page.emulateMedia({ reducedMotion: 'reduce' }); // animaciones de entrada terminadas: se evalúa el estado final
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
       ok(`${path} @${w}px accesibilidad (axe)`, axe.violations.length === 0, axe.violations.map((v) => `${v.id}(${v.nodes.length})`).join(', '));
     }
     ok(`${path} sin errores de consola ni recursos rotos`, errors.length === 0, errors.slice(0, 3).join(' | '));

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import SendForm from '../components/SendForm.astro';
+import '../components/fields.css';
+const offer = [
+  ['Diseño a tu línea', 'Desarrollamos piezas que respetan el lenguaje de tu proyecto, no al revés.'],
+  ['Prototipo primero', 'Antes de producir, fabricamos una muestra para que la apruebes.'],
+  ['Volumen y plazos de obra', 'Producción por lotes con fechas de entrega pactadas.'],
+  ['Un asesor directo', 'Una sola persona de contacto durante todo el proyecto.'],
+];
+---
+<Base title="Profesionales · BRICO" description="Mobiliario y piezas de hierro a medida para estudios de arquitectura, interioristas y constructoras. Prototipo, producción por volumen y plazos de obra.">
+  <main id="main">
+    <section class="ph">
+      <div class="wrap">
+        <p class="pk">BRICO Profesionales</p>
+        <h1>Tu proyecto, en hierro.</h1>
+        <p class="lead">Para estudios de arquitectura, interioristas y constructoras que necesitan piezas propias, no de catálogo.</p>
+      </div>
+    </section>
+    <section class="wrap of">
+      <ul>{offer.map(([t, d]) => <li><h2>{t}</h2><p>{d}</p></li>)}</ul>
+    </section>
+    <section class="wrap fs">
+      <div>
+        <h2 class="h2">Presentá tu proyecto</h2>
+        <p class="sub">Con estos datos te contactamos en 48 horas hábiles para una primera reunión.</p>
+      </div>
+      <form id="pro" class="form" novalidate>
+        <div class="row2">
+          <label class="fld"><span>Estudio o empresa</span><input name="estudio" data-l="Estudio" required autocomplete="organization" /></label>
+          <label class="fld"><span>Tu nombre</span><input name="nombre" data-l="Nombre" required autocomplete="name" /></label>
+        </div>
+        <label class="fld"><span>Tipo de obra</span>
+          <select name="obra" data-l="Obra" required><option value="">Elegí</option><option>Residencial</option><option>Gastronomía</option><option>Oficinas</option><option>Retail</option><option>Hotelería</option><option>Otro</option></select>
+        </label>
+        <div class="row2">
+          <label class="fld"><span>Cantidad aprox. de piezas</span><input name="cant" data-l="Cantidad" type="number" min="1" inputmode="numeric" /></label>
+          <label class="fld"><span>Fecha de entrega</span><input name="fecha" data-l="Fecha" type="month" /></label>
+        </div>
+        <label class="fld"><span>Contanos el proyecto</span><textarea name="desc" data-l="Proyecto" required placeholder="Qué piezas, estilo, materiales, referencias"></textarea></label>
+        <label class="fld"><span>Planos o moodboard (opcional)</span><input name="arch" data-l="Archivos" type="file" multiple accept="image/*,.pdf" /></label>
+        <button class="btn" type="submit">Enviar proyecto</button>
+      </form>
+    </section>
+    <div class="wrap"><SendForm id="pro" intro="Hola BRICO, quiero presentar un proyecto profesional." /></div>
+  </main>
+</Base>
+<style>
+  .ph { background: var(--ink); color: var(--ow); padding-block: clamp(64px, 10vw, 128px); }
+  .pk { color: var(--mc); font-weight: 600; margin-bottom: 14px; }
+  h1 { font-size: clamp(44px, 7vw, 84px); }
+  .lead { color: var(--pd); font-size: 20px; margin-top: 18px; max-width: 46ch; }
+  .of ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding-block: 64px; }
+  .of li { border-top: 3px solid var(--mg); padding-top: 16px; }
+  .of h2 { font-size: 22px; }
+  .of p { color: var(--gr); margin-top: 8px; }
+  @media (max-width: 860px) { .of ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .of ul { grid-template-columns: minmax(0, 1fr); } }
+  .fs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(24px, 5vw, 64px); padding-bottom: 32px; }
+  @media (max-width: 860px) { .fs { grid-template-columns: minmax(0, 1fr); } }
+  main > .wrap:last-child { padding-bottom: 96px; }
+</style>

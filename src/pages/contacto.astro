@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { WHATSAPP, waLink } from '../data/site';
+---
+<Base title="Contacto · BRICO" description="Escribinos por WhatsApp para pedidos, cotizaciones y ventas por mayor de productos de hierro BRICO.">
+  <main id="main" class="wrap ct">
+    <h1>Contacto</h1>
+    <p class="sub">Pedidos, cotizaciones y ventas por mayor, todo por WhatsApp.</p>
+    {WHATSAPP
+      ? <a class="btn" href={waLink('Hola BRICO, quiero hacer una consulta.')}>Escribir por WhatsApp</a>
+      : <p class="tbd">Número de WhatsApp: a definir.</p>}
+  </main>
+</Base>
+<style>
+  .ct { padding-block: 40px 140px; display: grid; gap: 20px; justify-items: start; }
+  h1 { font-size: clamp(44px, 6vw, 72px); }
+  .tbd { font-weight: 600; color: var(--gr); }
+</style>
